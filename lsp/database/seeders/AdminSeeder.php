@@ -21,13 +21,13 @@ class AdminSeeder extends Seeder
         );
         // Akun Demo Customer
         User::updateOrCreate(
-            ['email' => 'customer@lspfutsal.com'],
-            [
-                'name' => 'Demo Customer',
-                'password' => Hash::make('Customer123!'),
-                'role' => 'customer',
-                'status' => 'approved',
-            ]
-        );
+    ['email' => 'customer@lspfutsal.com'],
+    [
+        'name' => 'Demo Customer',
+        'password' => Hash::make('Customer123!'),
+        'role' => 'customer',
+        'registration_status' => 'approved',
+    ]
+);
     }
 }
