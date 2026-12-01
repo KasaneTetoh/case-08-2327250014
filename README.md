@@ -94,8 +94,8 @@ Dependensi utama proyek menggunakan Laravel Framework versi 13.44.1 sebagai fram
 | Tools AI | Dipakai untuk | Link percakapan |
 |---|---|---|
 | [ChatGPT] | [migration, implementasi autentikasi dan otorisasi, pengembangan fitur CRUD, sistem booking dan pembayaran, UI, debugging] | [https://chatgpt.com/share/6b0e517e-bfdc-83ec-a0c7-7c3f93effbc6
-https://chatgpt.com/share/6b0e51c9-723c-83ec-acb0-67bacb016fff
-https://chatgpt.com/share/6b0e5209-23f8-83ec-b2b3-fb8c16ee5cf0] |
+[ChatGPT] | [] | https://chatgpt.com/share/6b0e51c9-723c-83ec-acb0-67bacb016fff
+[ChatGPT] | [] | https://chatgpt.com/share/6b0e5209-23f8-83ec-b2b3-fb8c16ee5cf0] |
 
 ## Screenshot
 [screenshot halaman utama aplikasi.]
