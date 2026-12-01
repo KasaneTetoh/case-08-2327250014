@@ -19,5 +19,15 @@ class AdminSeeder extends Seeder
                 'registration_status' => 'approved',
             ]
         );
+        // Akun Demo Customer
+        User::updateOrCreate(
+            ['email' => 'customer@lspfutsal.com'],
+            [
+                'name' => 'Demo Customer',
+                'password' => Hash::make('Customer123!'),
+                'role' => 'customer',
+                'status' => 'approved',
+            ]
+        );
     }
 }

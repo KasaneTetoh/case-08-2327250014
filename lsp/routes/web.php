@@ -3,7 +3,6 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
-
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\FieldController;
 use App\Http\Controllers\Admin\AnnouncementController;
@@ -42,82 +41,104 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Status pendaftaran Customer
+    // Halaman status pendaftaran customer
     Route::get('/customer/status', function () {
-        abort_unless(Auth::user()->role === 'customer', 403);
+        abort_unless(
+            Auth::user()->role === 'customer',
+            403
+        );
+
+        Route::get(
+    '/bookings/{booking}/payment',
+    [PaymentController::class, 'create']
+)->name('payments.create');
+
+Route::post(
+    '/bookings/{booking}/payment',
+    [PaymentController::class, 'store']
+)->name('payments.store');
 
         return view('customer.status');
     })->name('customer.status');
 
-    // Route khusus Admin
-    Route::prefix('admin')
-        ->name('admin.')
-        ->middleware('admin')
-        ->group(function () {
+    // Route khusus admin
+    Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
 
-            Route::get('/dashboard', [
-                AdminDashboardController::class, 'index'
-            ])->name('dashboard');
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+    ->name('dashboard');
 
-            Route::get('/dashboard/data', [
-                AdminDashboardController::class, 'data'
-            ])->name('dashboard.data');
+    Route::get('/dashboard/data', [AdminDashboardController::class, 'data'])
+    ->name('dashboard.data');
 
-            Route::resource('fields', FieldController::class);
+        Route::resource('fields', FieldController::class);
 
-            Route::resource('announcements', AnnouncementController::class);
+        Route::resource('announcements', AnnouncementController::class);
 
-            Route::get('/bookings', [
-                AdminBookingController::class, 'index'
-            ])->name('bookings.index');
+        Route::get('/bookings', [AdminBookingController::class, 'index'])
+    ->name('bookings.index');
 
-            Route::get('/bookings/{booking}', [
-                AdminBookingController::class, 'show'
-            ])->name('bookings.show');
+Route::get('/bookings/{booking}', [AdminBookingController::class, 'show'])
+    ->name('bookings.show');
 
-            Route::patch('/bookings/{booking}/status', [
-                AdminBookingController::class, 'updateStatus'
-            ])->name('bookings.updateStatus');
+Route::patch('/bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])
+    ->name('bookings.updateStatus');
 
-            Route::get('/payments', [
-                AdminPaymentController::class, 'index'
-            ])->name('payments.index');
+    Route::get('/payments', [AdminPaymentController::class, 'index'])
+    ->name('payments.index');
 
-            Route::get('/payments/{payment}', [
-                AdminPaymentController::class, 'show'
-            ])->name('payments.show');
+Route::get('/payments/{payment}', [AdminPaymentController::class, 'show'])
+    ->name('payments.show');
 
-            Route::patch('/payments/{payment}/status', [
-                AdminPaymentController::class, 'updateStatus'
-            ])->name('payments.updateStatus');
-        });
+Route::patch('/payments/{payment}/status', [AdminPaymentController::class, 'updateStatus'])
+    ->name('payments.updateStatus');
+    
 
-    // Route khusus Customer yang sudah disetujui
-    Route::prefix('customer')
-        ->name('customer.')
-        ->middleware('customer')
-        ->group(function () {
+    });
 
-            Route::get('/dashboard', [
-                DashboardController::class, 'index'
-            ])->name('dashboard');
 
-            // Endpoint realtime harus sebelum resource bookings
-            Route::get('/bookings/data', [
-                BookingController::class, 'data'
-            ])->name('bookings.data');
+    
+// Route khusus customer yang sudah disetujui
+Route::middleware(['auth', 'customer'])
+    ->prefix('customer')
+    ->name('customer.')
+    ->group(function () {
 
-            // CRUD Booking
-            Route::resource('bookings', BookingController::class)
-                ->only(['index', 'create', 'store', 'show']);
+        // Dashboard Customer
+        Route::get('/dashboard', [
+            \App\Http\Controllers\Customer\DashboardController::class,
+            'index'
+        ])->name('dashboard');
 
-            // Pembayaran
-            Route::get('/bookings/{booking}/payment', [
-                PaymentController::class, 'create'
-            ])->name('payments.create');
+        // Halaman Status Customer
+        Route::get('/status', function () {
+            return view('customer.status');
+        })->name('status');
 
-            Route::post('/bookings/{booking}/payment', [
-                PaymentController::class, 'store'
-            ])->name('payments.store');
-        });
+        // CRUD Booking Customer
+        Route::resource('bookings', BookingController::class)
+            ->only(['index', 'create', 'store', 'show']);
+
+        // Endpoint Data Booking (Realtime)
+        Route::get('/bookings/data', [
+            \App\Http\Controllers\Customer\BookingController::class,
+            'data'
+        ])->name('bookings.data');
+
+        // Halaman Pembayaran
+        Route::get('/bookings/{booking}/payment', [
+            PaymentController::class,
+            'create'
+        ])->name('payments.create');
+
+        // Proses Pembayaran
+        Route::post('/bookings/{booking}/payment', [
+            PaymentController::class,
+            'store'
+        ])->name('payments.store');
+
+    });
+
 });
