@@ -11,6 +11,7 @@ use App\Http\Controllers\Customer\PaymentController;
 use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Customer\DashboardController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\UserController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -74,9 +75,6 @@ Route::middleware('auth')->group(function () {
         ->name('customer.')
         ->middleware('customer')
         ->group(function () {
-
-            // Route dashboard dan booking di sini
-
         });
 
         Route::get(
@@ -95,6 +93,13 @@ Route::post(
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+
+    // Verifikasi pendaftaran Customer
+Route::get('/users', [UserController::class, 'index'])
+    ->name('users.index');
+
+Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])
+    ->name('users.updateStatus');
 
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
     ->name('dashboard');

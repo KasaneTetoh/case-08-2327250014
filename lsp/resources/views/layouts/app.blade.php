@@ -208,6 +208,13 @@
     </a>
 @endif
 
+@if (auth()->user()->role === 'admin')
+    <a href="{{ route('admin.users.index') }}"
+       class="btn btn-outline-warning btn-sm me-2">
+        <i class="bi bi-person-check me-1"></i>
+        Verifikasi Pengguna
+    </a>
+@endif
 
 
                     <form action="{{ route('logout') }}" method="POST">
@@ -240,6 +247,7 @@
         @endif
 
         @yield('content')
+        
 
     </main>
 
