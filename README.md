@@ -84,7 +84,7 @@ php artisan serve
 | Role | Email | Password |
 |---|---|---|
 | Admin | [admin@lspfutsal.com] | [Admin12345!] |
-| Pelanggan | [Budi@gmail.com] | [Budi12345] |
+| Pelanggan | [customer@lspfutsal.com] | [Customer123!] |
 
 ## Dependensi
 Dependensi utama proyek menggunakan Laravel Framework versi 13.44.1 sebagai framework pengembangan aplikasi berbasis PHP dan MySQL. Composer digunakan untuk mengelola dependensi backend, sedangkan NPM dapat digunakan untuk mengelola kebutuhan frontend apabila diperlukan. Bootstrap 5 digunakan untuk desain antarmuka, Bootstrap Icons untuk ikon, SweetAlert2 untuk notifikasi, dan JavaScript Native bersama Fetch API untuk mendukung komunikasi data secara asynchronous. Selain itu, Eloquent ORM digunakan untuk mengelola relasi dan operasi database, sedangkan Laravel Storage digunakan untuk pengelolaan file gambar lapangan futsal.
@@ -99,5 +99,5 @@ Dependensi utama proyek menggunakan Laravel Framework versi 13.44.1 sebagai fram
 
 ## Screenshot
 [screenshot halaman utama aplikasi.]
-![alt text](image-1.png)
-![alt text](image-2.png)
+![alt text](image-4.png)
+![alt text](image-3.png)
