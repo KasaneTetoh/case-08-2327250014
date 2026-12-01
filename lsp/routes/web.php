@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -16,6 +15,26 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 // Halaman utama
 Route::get('/', function () {
     return view('welcome');
+})->name('home');
+Route::get('/', function () {
+
+    // Jika belum login, tampilkan halaman login
+    if (!Auth::check()) {
+        return redirect()->route('login');
+    }
+
+    $user = Auth::user();
+    if ($user->role === 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
+
+    if ($user->role === 'customer' &&
+        $user->registration_status !== 'approved') {
+        return redirect()->route('customer.status');
+    }
+
+    return redirect()->route('customer.dashboard');
+
 })->name('home');
 
 // Authentication
@@ -48,6 +67,18 @@ Route::middleware('auth')->group(function () {
             403
         );
 
+        return view('customer.status');
+    })->name('customer.status');
+
+    Route::prefix('customer')
+        ->name('customer.')
+        ->middleware('customer')
+        ->group(function () {
+
+            // Route dashboard dan booking di sini
+
+        });
+
         Route::get(
     '/bookings/{booking}/payment',
     [PaymentController::class, 'create']
@@ -58,8 +89,6 @@ Route::post(
     [PaymentController::class, 'store']
 )->name('payments.store');
 
-        return view('customer.status');
-    })->name('customer.status');
 
     // Route khusus admin
     Route::middleware(['auth', 'admin'])

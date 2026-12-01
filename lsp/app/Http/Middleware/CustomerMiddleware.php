@@ -16,6 +16,11 @@ class CustomerMiddleware
             abort(403, 'Anda tidak memiliki akses ke halaman pelanggan.');
         }
 
+        // Izinkan halaman status diakses tanpa redirect berulang
+        if ($request->routeIs('customer.status')) {
+            return $next($request);
+        }
+
         $status = $user->getAttribute('registration_status');
 
         if ($status === 'pending') {
