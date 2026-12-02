@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('content')
@@ -26,6 +27,7 @@
                             <th width="60">No.</th>
                             <th width="110">Gambar</th>
                             <th>Nama Lapangan</th>
+                            <th>Jenis Rumput</th>
                             <th>Harga / Jam</th>
                             <th>Status</th>
                             <th width="220">Aksi</th>
@@ -61,6 +63,19 @@
                                     <div class="text-muted small">
                                         {{ Str::limit($field->description, 60) }}
                                     </div>
+                                </td>
+
+                                {{-- Jenis Rumput --}}
+                                <td>
+                                    @if ($field->jenis_rumput == 'sintetis')
+                                        <span class="badge bg-success">Sintetis</span>
+                                    @elseif ($field->jenis_rumput == 'vinyl')
+                                        <span class="badge bg-primary">Vinyl</span>
+                                    @elseif ($field->jenis_rumput == 'interlock')
+                                        <span class="badge bg-warning text-dark">Interlock</span>
+                                    @else
+                                        <span class="badge bg-secondary">Belum ditentukan</span>
+                                    @endif
                                 </td>
 
                                 <td>
@@ -106,7 +121,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center py-4 text-muted">
+                                <td colspan="7" class="text-center py-4 text-muted">
                                     Belum ada data lapangan.
                                 </td>
                             </tr>

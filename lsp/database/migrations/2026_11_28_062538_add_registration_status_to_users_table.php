@@ -12,16 +12,21 @@ return new class extends Migration
     
 public function up(): void
 {
-    Schema::table('users', function (Blueprint $table) {
-        $table->string('registration_status')
-              ->default('pending');
-    });
+    if (!Schema::hasColumn('users', 'registration_status')) {
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('registration_status')
+                  ->default('pending');
+        });
+    }
 }
+
 
 public function down(): void
 {
-    Schema::table('users', function (Blueprint $table) {
-        $table->dropColumn('registration_status');
-    });
+    if (Schema::hasColumn('users', 'registration_status')) {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('registration_status');
+        });
+    }
 }
 };

@@ -20,6 +20,44 @@
     @enderror
 </div>
 
+
+<!-- Jenis Rumput -->
+<div class="mb-3">
+    <label for="jenis_rumput" class="form-label">
+        Jenis Rumput
+    </label>
+
+    <select
+    name="jenis_rumput"
+    id="jenis_rumput"
+    class="form-select"
+    required
+>
+    <option value="">-- Pilih Jenis Rumput --</option>
+
+    <option value="sintetis"
+        {{ old('jenis_rumput', $field->jenis_rumput ?? '') == 'sintetis' ? 'selected' : '' }}>
+        Sintetis
+    </option>
+
+    <option value="vinyl"
+        {{ old('jenis_rumput', $field->jenis_rumput ?? '') == 'vinyl' ? 'selected' : '' }}>
+        Vinyl
+    </option>
+
+    <option value="interlock"
+        {{ old('jenis_rumput', $field->jenis_rumput ?? '') == 'interlock' ? 'selected' : '' }}>
+        Interlock
+    </option>
+</select>
+
+    @error('jenis_rumput')
+        <div class="invalid-feedback">
+            {{ $message }}
+        </div>
+    @enderror
+</div>
+
 <div class="mb-3">
     <label for="description" class="form-label">
         Deskripsi
